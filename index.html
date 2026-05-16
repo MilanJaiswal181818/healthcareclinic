@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Care Clinic — Greekganj, Sitapur</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B2447;
+    --blue: #1565C0;
+    --blue-mid: #1976D2;
+    --blue-light: #E3F2FD;
+    --blue-accent: #42A5F5;
+    --white: #FFFFFF;
+    --off-white: #F8FBFF;
+    --gray: #607D8B;
+    --border: #DCEEFB;
+    --gold: #F9A825;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ===== LANGUAGE TOGGLE ===== */
+  .lang-bar {
+    background: var(--navy);
+    padding: 8px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .lang-info { color: rgba(255,255,255,0.55); font-size: 0.78rem; font-weight: 500; }
+  .lang-info strong { color: var(--gold); }
+  .lang-toggle {
+    display: flex;
+    background: rgba(255,255,255,0.1);
+    border-radius: 100px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .lang-btn {
+    padding: 5px 16px;
+    border-radius: 100px;
+    border: none;
+    font-size: 0.78rem; font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+    background: transparent;
+    color: rgba(255,255,255,0.5);
+  }
+  .lang-btn.active { background: var(--white); color: var(--navy); }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: sticky; top: 0; width: 100%;
+    background: var(--white);
+    padding: 16px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 20px rgba(11,36,71,0.07);
+  }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: var(--blue);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .logo-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+  .logo-name span { display: block; font-size: 0.7rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; }
+
+  .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+  .nav-links a { text-decoration: none; font-size: 0.875rem; font-weight: 500; color: var(--gray); transition: color 0.3s; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-appt {
+    background: var(--blue) !important;
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    transition: all 0.3s !important;
+    font-size: 0.82rem !important;
+  }
+  .nav-appt:hover { background: var(--navy) !important; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(21,101,192,0.3) !important; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--navy);
+    min-height: 88vh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    padding: 70px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(21,101,192,0.3) 0%, transparent 60%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(66,165,245,0.4);
+    color: var(--blue-accent);
+    padding: 7px 16px;
+    border-radius: 4px;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 20px;
+    animation: fadeUp 0.7s 0.15s ease both;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 em { color: var(--blue-accent); font-style: italic; display: block; }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.9;
+    max-width: 460px;
+    margin-bottom: 36px;
+    font-weight: 300;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; animation: fadeUp 0.7s 0.45s ease both; }
+  .btn {
+    padding: 13px 28px;
+    border-radius: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.875rem; font-weight: 600;
+    border: none; cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary { background: var(--blue); color: white; box-shadow: 0 6px 20px rgba(21,101,192,0.4); }
+  .btn-primary:hover { background: #1976D2; transform: translateY(-3px); box-shadow: 0 10px 28px rgba(21,101,192,0.5); }
+  .btn-outline { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.25); }
+  .btn-outline:hover { border-color: white; transform: translateY(-3px); }
+
+  /* Hero Right */
+  .hero-right {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; gap: 16px;
+    animation: fadeRight 0.8s 0.3s ease both;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 22px 24px;
+    display: flex; align-items: center; gap: 16px;
+    transition: all 0.3s;
+  }
+  .hero-card:hover { background: rgba(255,255,255,0.11); border-color: var(--blue-accent); transform: translateX(-6px); }
+  .hero-card-icon { width: 48px; height: 48px; background: rgba(21,101,192,0.3); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+  .hero-card-num { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: white; line-height: 1; }
+  .hero-card-label { font-size: 0.75rem; color: rgba(255,255,255,0.45); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeRight { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
+
+  /* ===== QUICK INFO ===== */
+  .quick-info {
+    background: var(--blue);
+    padding: 20px 48px;
+    display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+  }
+  .qi-item { display: flex; align-items: center; gap: 10px; color: white; font-size: 0.85rem; font-weight: 500; }
+  .qi-item span:first-child { font-size: 1.1rem; }
+
+  /* ===== SECTION COMMONS ===== */
+  .section-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; color: var(--navy); line-height: 1.1; letter-spacing: -0.3px; }
+  .section-title em { color: var(--blue); font-style: italic; }
+  .section-desc { color: var(--gray); font-size: 0.9rem; line-height: 1.8; max-width: 520px; margin-top: 12px; }
+
+  /* ===== SERVICES ===== */
+  .services-section { padding: 90px 48px; background: var(--off-white); }
+  .services-header { text-align: center; margin-bottom: 56px; }
+  .services-header .section-desc { margin: 12px auto 0; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
+  .service-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 22px;
+    border: 1.5px solid var(--border);
+    transition: all 0.4s;
+    text-align: center;
+    opacity: 0; transform: translateY(28px);
+  }
+  .service-card.visible { animation: fadeUp 0.55s ease forwards; }
+  .service-card:hover { border-color: var(--blue); transform: translateY(-6px); box-shadow: 0 20px 48px rgba(11,36,71,0.09); }
+  .svc-icon { font-size: 2.5rem; margin-bottom: 14px; display: block; transition: transform 0.3s; }
+  .service-card:hover .svc-icon { transform: scale(1.15); }
+  .svc-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .svc-link-hint { margin-top: 12px; font-size: 0.78rem; font-weight: 700; color: var(--blue); transition: gap 0.3s; }
+  .service-card:hover .svc-link-hint { color: var(--navy); }
+
+  /* ===== DOCTORS ===== */
+  .doctors-section { padding: 90px 48px; background: white; }
+  .doctors-header { text-align: center; margin-bottom: 56px; }
+  .doctors-header .section-desc { margin: 12px auto 0; }
+
+  .doctors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
+
+  .doctor-card {
+    background: var(--off-white);
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    transition: all 0.4s;
+    opacity: 0; transform: translateY(28px);
+  }
+  .doctor-card.visible { animation: fadeUp 0.55s ease forwards; }
+  .doctor-card:hover { border-color: var(--blue); transform: translateY(-6px); box-shadow: 0 24px 56px rgba(11,36,71,0.1); }
+
+  .doctor-header {
+    background: var(--navy);
+    padding: 24px;
+    display: flex; align-items: center; gap: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .doctor-header::before {
+    content: '';
+    position: absolute; right: -30px; top: -30px;
+    width: 120px; height: 120px;
+    background: rgba(21,101,192,0.2);
+    border-radius: 50%;
+  }
+  .doc-avatar {
+    width: 58px; height: 58px;
+    background: var(--blue);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+  .doc-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: white; margin-bottom: 4px; position: relative; z-index: 1; }
+  .doc-spec { font-size: 0.72rem; color: var(--blue-accent); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; position: relative; z-index: 1; }
+
+  .doctor-body { padding: 20px 24px; }
+
+  .doc-qual {
+    font-size: 0.78rem;
+    color: var(--blue);
+    font-weight: 600;
+    margin-bottom: 14px;
+    line-height: 1.5;
+    background: var(--blue-light);
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  .doc-info-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.8rem; color: var(--gray); }
+  .doc-info-row span:first-child { font-size: 0.9rem; }
+  .doc-info-row strong { color: var(--navy); font-weight: 600; }
+
+  .doc-services { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .doc-services-title { font-size: 0.7rem; font-weight: 700; color: var(--gray); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+  .services-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .svc-tag { background: var(--blue-light); color: var(--blue); font-size: 0.7rem; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
+
+  /* ===== ABOUT ===== */
+  .about-section { padding: 90px 48px; background: var(--navy); position: relative; overflow: hidden; }
+  .about-section::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(21,101,192,0.08) 1px, transparent 1px); background-size: 32px 32px; }
+  .about-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+  .about-section .section-title { color: white; }
+  .about-section .section-desc { color: rgba(255,255,255,0.5); margin-top: 16px; max-width: 100%; }
+
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .about-stat {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 24px;
+    transition: all 0.3s;
+    opacity: 0;
+  }
+  .about-stat.visible { animation: fadeUp 0.6s ease forwards; }
+  .about-stat:hover { background: rgba(255,255,255,0.1); border-color: var(--blue-accent); }
+  .as-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--blue-accent); line-height: 1; margin-bottom: 4px; }
+  .as-label { font-size: 0.72rem; color: rgba(255,255,255,0.4); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ===== CONTACT ===== */
+  .contact-section { padding: 90px 48px; background: var(--off-white); }
+  .contact-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+
+  .contact-card { background: white; border-radius: 20px; padding: 36px; border: 1.5px solid var(--border); }
+  .contact-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-bottom: 24px; }
+
+  .c-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
+  .c-icon { width: 40px; height: 40px; background: var(--blue-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .c-label { font-size: 0.68rem; font-weight: 700; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+  .c-value { font-size: 0.875rem; font-weight: 600; color: var(--navy); line-height: 1.5; }
+
+  .hours-table { width: 100%; border-collapse: collapse; }
+  .hours-table tr { border-bottom: 1px solid var(--border); }
+  .hours-table tr:last-child { border-bottom: none; }
+  .hours-table td { padding: 11px 0; font-size: 0.82rem; }
+  .hours-table td:first-child { color: var(--gray); font-weight: 600; }
+  .hours-table td:last-child { color: var(--navy); font-weight: 700; text-align: right; font-size: 0.78rem; }
+
+  /* ===== CTA ===== */
+  .cta-section { padding: 90px 48px; background: var(--blue); text-align: center; position: relative; overflow: hidden; }
+  .cta-section::before { content: ''; position: absolute; right: -100px; top: -100px; width: 400px; height: 400px; background: rgba(255,255,255,0.05); border-radius: 50%; }
+  .cta-section h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; color: white; margin-bottom: 14px; letter-spacing: -0.5px; position: relative; z-index: 1; }
+  .cta-section h2 em { font-style: italic; }
+  .cta-section p { color: rgba(255,255,255,0.7); font-size: 0.95rem; margin-bottom: 32px; position: relative; z-index: 1; }
+  .btn-white { background: white; color: var(--blue); padding: 15px 40px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; border: none; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; position: relative; z-index: 1; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .btn-white:hover { background: var(--navy); color: white; transform: translateY(-3px); }
+
+  /* ===== FOOTER ===== */
+  footer { background: var(--navy); padding: 28px 48px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: white; }
+  .footer-logo span { color: var(--blue-accent); font-style: italic; }
+  footer p { color: rgba(255,255,255,0.3); font-size: 0.78rem; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .lang-bar, nav, .quick-info, .services-section, .doctors-section, .about-section, .contact-section, .cta-section { padding-left: 20px; padding-right: 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 80px 20px 60px; }
+    .hero-right { display: none; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 32px; }
+    .quick-info { gap: 20px; justify-content: flex-start; }
+    footer { padding: 20px; flex-direction: column; text-align: center; }
+  }
+
+  /* ===== HINDI TRANSLATIONS ===== */
+  .hi { display: none; }
+  body.hindi .en { display: none; }
+  body.hindi .hi { display: block; }
+  body.hindi span.en { display: none; }
+  body.hindi span.hi { display: inline; }
+  span.hi { display: none; }
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE BAR -->
+<div class="lang-bar">
+  <div class="lang-info">
+    <span class="en">📍 Greekganj-Sitapur | OPD: <strong>9838919893</strong></span>
+    <span class="hi">📍 गिरिगंज-सीतापुर | आपातकाल: <strong>9838919893</strong></span>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('hi')">हिं</button>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="logo">
+    <div class="logo-icon">🏥</div>
+    <div class="logo-name">
+      <span class="en">Health Care Clinic</span>
+      <span class="hi">हेल्थ केयर क्लिनिक</span>
+      <span><span class="en">Greekganj, Sitapur</span><span class="hi">गिरिगंज, सीतापुर</span></span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services"><span class="en">Services</span><span class="hi">सेवाएं</span></a></li>
+    <li><a href="#doctors"><span class="en">Doctors</span><span class="hi">डॉक्टर</span></a></li>
+    <li><a href="#about"><span class="en">About</span><span class="hi">हमारे बारे में</span></a></li>
+    <li><a href="#contact"><span class="en">Contact</span><span class="hi">संपर्क</span></a></li>
+    <li><a href="tel:9838919893" class="nav-appt"><span class="en">Book Appointment</span><span class="hi">अपॉइंटमेंट लें</span></a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="en">⚕️ Trusted Healthcare Since Years</span>
+      <span class="hi">⚕️ वर्षों से विश्वसनीय स्वास्थ्य सेवा</span>
+    </div>
+    <h1>
+      <span class="en">Your Health,<br>Our <em>Commitment</em></span>
+      <span class="hi">आपका स्वास्थ्य,<br>हमारी <em>प्रतिबद्धता</em></span>
+    </h1>
+    <p class="hero-desc">
+      <span class="en">Comprehensive multi-Speciality healthcare delivered by experienced doctors. From neurology to gastroenterology — expert care under one roof in Sitapur.</span>
+      <span class="hi">अनुभवी डॉक्टरों द्वारा व्यापक मल्टी-स्पेशलिटी स्वास्थ्य सेवा। न्यूरोलॉजी से गैस्ट्रोएंटेरोलॉजी तक — सीतापुर में एक छत के नीचे विशेषज्ञ देखभाल।</span>
+    </p>
+    <div class="hero-btns">
+      <a href="#doctors" class="btn btn-primary">
+        <span class="en">Meet Our Doctors</span>
+        <span class="hi">हमारे डॉक्टर देखें</span>
+      </a>
+      <a href="tel:9838919893" class="btn btn-outline">
+        <span class="en">📞 Call Now</span>
+        <span class="hi">📞 अभी कॉल करें</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-icon">👨‍⚕️</div>
+      <div>
+        <div class="hero-card-num">8</div>
+        <div class="hero-card-label"><span class="en">Expert Specialists</span><span class="hi">विशेषज्ञ डॉक्टर</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">🏥</div>
+      <div>
+        <div class="hero-card-num">8+</div>
+        <div class="hero-card-label"><span class="en">Departments</span><span class="hi">विभाग</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">🩺</div>
+      <div>
+        <div class="hero-card-num">5000+</div>
+        <div class="hero-card-label"><span class="en">Patients Treated</span><span class="hi">इलाज किए गए मरीज</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">⭐</div>
+      <div>
+        <div class="hero-card-num">4.9★</div>
+        <div class="hero-card-label"><span class="en">Patient Rating</span><span class="hi">मरीज रेटिंग</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK INFO -->
+<div class="quick-info">
+  <div class="qi-item"><span>📍</span> <span class="en">Greekganj-Sitapur, Basement (Sitapur Medical Hall)</span><span class="hi">गिरिगंज-सीतापुर, बेसमेंट (सीतापुर मेडिकल हॉल)</span></div>
+  <div class="qi-item"><span>📞</span> <span>9838919893 | 05862-271636</span></div>
+  <div class="qi-item"><span>🕐</span> <span class="en">Open 6 Days a Week (Sunday Closed)</span><span class="hi">सप्ताह में 6 दिन खुला (रविवार बंद)</span></div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="services-header">
+    <div class="section-eyebrow"><span class="en">What We Treat</span><span class="hi">हम क्या इलाज करते हैं</span></div>
+    <h2 class="section-title"><span class="en">Our Medical <em>Specialities</em></span><span class="hi">हमारी चिकित्सा <em>विशेषज्ञताएं</em></span></h2>
+    <p class="section-desc"><span class="en">Multi-Speciality care with experienced doctors across all major medical fields.</span><span class="hi">सभी प्रमुख चिकित्सा क्षेत्रों में अनुभवी डॉक्टरों के साथ मल्टी-स्पेशलिटी देखभाल।</span></p>
+  </div>
+  <div class="services-grid">
+    <a href="#dr-himanshu" class="service-card" style="text-decoration:none;color:inherit;"><span class="svc-icon">🧠</span><div class="svc-name"><span class="en">Neuro Surgery</span><span class="hi">न्यूरो सर्जरी</span></div><div class="svc-desc"><span class="en">Brain, spine & neurological disorders</span><span class="hi">मस्तिष्क, रीढ़ और न्यूरोलॉजिकल विकार</span></div><div class="svc-link-hint"><span class="en">👉 View Doctor</span><span class="hi">👉 डॉक्टर देखें</span></div></a>
+    <a href="#dr-shubham" class="service-card" style="text-decoration:none;color:inherit;"><span class="svc-icon">🫁</span><div class="svc-name"><span class="en">Chest & Medicine (Physician)</span><span class="hi">छाती व सामान्य चिकित्सा (फिजिशियन)</span></div><div class="svc-desc"><span class="en">Respiratory, diabetes, BP & critical care</span><span class="hi">श्वसन, मधुमेह, बीपी और क्रिटिकल केयर</span></div><div class="svc-link-hint"><span class="en">👉 View Doctor</span><span class="hi">👉 डॉक्टर देखें</span></div></a>
+    <a href="#dr-raj" class="service-card" style="text-decoration:none;color:inherit;"><span class="svc-icon">🧴</span><div class="svc-name"><span class="en">Skin & Hair</span><span class="hi">त्वचा और बाल</span></div><div class="svc-desc"><span class="en">Dermatology & cosmetic treatments</span><span class="hi">त्वचा विज्ञान और कॉस्मेटिक उपचार</span></div><div class="svc-link-hint"><span class="en">👉 View Doctor</span><span class="hi">👉 डॉक्टर देखें</span></div></a>
+    <a href="#dr-arpit" class="service-card" style="text-decoration:none;color:inherit;"><span class="svc-icon">👂</span><div class="svc-name"><span class="en">ENT</span><span class="hi">ईएनटी</span></div><div class="svc-desc"><span class="en">Ear, nose, throat & voice disorders</span><span class="hi">कान, नाक, गला और आवाज विकार</span></div><div class="svc-link-hint"><span class="en">👉 View Doctor</span><span class="hi">👉 डॉक्टर देखें</span></div></a>
+    <a href="#dr-alam" class="service-card" style="text-decoration:none;color:inherit;"><span class="svc-icon">🦴</span><div class="svc-name"><span class="en">Orthopaedics</span><span class="hi">हड्डी रोग</span></div><div class="svc-desc"><span class="en">Bone, joint, spine & nerve disorders</span><span class="hi">हड्डी, जोड़, रीढ़ और तंत्रिका विकार</span></div><div class="svc-link-hint"><span class="en">👉 View Doctor</span><span class="hi">👉 डॉक्टर देखें</span></div></a>
+    <a href="#dr-piyush" class="service-card" style="text-decoration:none;color:inherit;"><span class="svc-icon">🫀</span><div class="svc-name"><span class="en">Gastroenterology</span><span class="hi">गैस्ट्रोएंटेरोलॉजी</span></div><div class="svc-desc"><span class="en">Liver, stomach & digestive disorders</span><span class="hi">लिवर, पेट और पाचन विकार</span></div><div class="svc-link-hint"><span class="en">👉 View Doctor</span><span class="hi">👉 डॉक्टर देखें</span></div></a>
+    <a href="#dr-akash" class="service-card" style="text-decoration:none;color:inherit;"><span class="svc-icon">🫘</span><div class="svc-name"><span class="en">Urology & Surgery</span><span class="hi">यूरोलॉजी और सर्जरी</span></div><div class="svc-desc"><span class="en">Kidney stones, laparoscopic & robotic surgery</span><span class="hi">गुर्दे की पथरी, लेप्रोस्कोपिक और रोबोटिक सर्जरी</span></div><div class="svc-link-hint"><span class="en">👉 View Doctor</span><span class="hi">👉 डॉक्टर देखें</span></div></a>
+    <a href="#dr-saad" class="service-card" style="text-decoration:none;color:inherit;"><span class="svc-icon">💊</span><div class="svc-name"><span class="en">General Medicine</span><span class="hi">सामान्य चिकित्सा</span></div><div class="svc-desc"><span class="en">General health consultations & treatment</span><span class="hi">सामान्य स्वास्थ्य परामर्श और उपचार</span></div><div class="svc-link-hint"><span class="en">👉 View Doctor</span><span class="hi">👉 डॉक्टर देखें</span></div></a>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="doctors-section" id="doctors">
+  <div class="doctors-header">
+    <div class="section-eyebrow"><span class="en">Our Team</span><span class="hi">हमारी टीम</span></div>
+    <h2 class="section-title"><span class="en">Meet Our <em>Specialists</em></span><span class="hi">हमारे <em>विशेषज्ञों</em> से मिलें</span></h2>
+    <p class="section-desc"><span class="en">Highly qualified doctors with decades of combined experience, committed to your wellbeing.</span><span class="hi">उच्च योग्य डॉक्टर जो आपकी भलाई के लिए प्रतिबद्ध हैं।</span></p>
+  </div>
+  <div class="doctors-grid">
+
+    <!-- Dr. 1 -->
+    <div id="dr-himanshu" style="scroll-margin-top:80px"></div>
+    <div class="doctor-card">
+      <div class="doctor-header">
+        <div class="doc-avatar">🧠</div>
+        <div>
+          <div class="doc-name">Dr. Himanshu Krishna</div>
+          <div class="doc-spec"><span class="en">Senior Neurosurgeon</span><span class="hi">वरिष्ठ न्यूरोसर्जन</span></div>
+        </div>
+      </div>
+      <div class="doctor-body">
+        <div class="doc-qual">MBBS, MS (Gold Medalist – KGMC), MCh Neurosurgery (SGPGI) | Fellowship Micro Neurosurgery (KEM Mumbai) | Davos, Switzerland</div>
+        <div class="doc-info-row"><span>⏰</span><span><strong>2:00 PM – 5:00 PM</strong></span></div>
+        <div class="doc-info-row"><span>📅</span><span><span class="en">Every 2nd & 4th Thursday</span><span class="hi">हर दूसरे और चौथे गुरुवार</span></span></div>
+        <div class="doc-info-row"><span>🏆</span><span><span class="en">More than 10 Years Experience</span><span class="hi">10 से अधिक वर्ष का अनुभव</span></span></div>
+        <div class="doc-services">
+          <div class="doc-services-title"><span class="en">Treats</span><span class="hi">इलाज करते हैं</span></div>
+          <div class="services-tags">
+            <span class="svc-tag">Brain Tumor</span><span class="svc-tag">Brain Stroke</span><span class="svc-tag">Epilepsy</span><span class="svc-tag">Migraine</span><span class="svc-tag">Spinal Injury</span><span class="svc-tag">Sciatica</span><span class="svc-tag">Hydrocephalus</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dr. 2 -->
+    <div id="dr-shubham" style="scroll-margin-top:80px"></div>
+    <div class="doctor-card">
+      <div class="doctor-header">
+        <div class="doc-avatar">🫁</div>
+        <div>
+          <div class="doc-name">Dr. Shubham Dwivedi</div>
+          <div class="doc-spec"><span class="en">Chest & Critical Care Specialist</span><span class="hi">छाती व क्रिटिकल केयर विशेषज्ञ</span></div>
+        </div>
+      </div>
+      <div class="doctor-body">
+        <div class="doc-qual">MBBS, MD (Chest & Critical Care) | PG Diploma Cardiology – London | Ex. BCM Hospital, Sanjay Gandhi Hospital, Lucknow</div>
+        <div class="doc-info-row"><span>⏰</span><span><strong>11:00 AM – 3:30 PM</strong></span></div>
+        <div class="doc-info-row"><span>📅</span><span><span class="en">Monday to Saturday (Closed 2nd Saturday)</span><span class="hi">सोमवार से शनिवार (दूसरा शनिवार बंद)</span></span></div>
+        <div class="doc-info-row"><span>🏆</span><span><span class="en">7 Years Experience</span><span class="hi">7 वर्ष का अनुभव</span></span></div>
+        <div class="doc-services">
+          <div class="doc-services-title"><span class="en">Treats</span><span class="hi">इलाज करते हैं</span></div>
+          <div class="services-tags">
+            <span class="svc-tag">Diabetes</span><span class="svc-tag">Asthma</span><span class="svc-tag">Tuberculosis</span><span class="svc-tag">Pneumonia</span><span class="svc-tag">Blood Pressure</span><span class="svc-tag">Thyroid</span><span class="svc-tag">Bronchitis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dr. 3 -->
+    <div id="dr-raj" style="scroll-margin-top:80px"></div>
+    <div class="doctor-card">
+      <div class="doctor-header">
+        <div class="doc-avatar">🧴</div>
+        <div>
+          <div class="doc-name">Dr. S. Raj</div>
+          <div class="doc-spec"><span class="en">Dermatologist & Cosmetologist</span><span class="hi">त्वचा रोग विशेषज्ञ</span></div>
+        </div>
+      </div>
+      <div class="doctor-body">
+        <div class="doc-qual">MBBS, MD, D-COSMETO, CCEBDM | Ex. Sahara Hospital Lucknow | Ex. Leprosy Mission Hospital Barabanki | Ex. P.A.C. Hospital Sitapur</div>
+        <div class="doc-info-row"><span>⏰</span><span><strong>3:00 PM – 5:00 PM</strong></span></div>
+        <div class="doc-info-row"><span>📅</span><span><span class="en">Monday, Wednesday, Friday</span><span class="hi">सोमवार, बुधवार, शुक्रवार</span></span></div>
+        <div class="doc-info-row"><span>🏆</span><span><span class="en">10 Years Experience</span><span class="hi">10 वर्ष का अनुभव</span></span></div>
+        <div class="doc-services">
+          <div class="doc-services-title"><span class="en">Treats</span><span class="hi">इलाज करते हैं</span></div>
+          <div class="services-tags">
+            <span class="svc-tag">Hair Loss</span><span class="svc-tag">Acne & Scars</span><span class="svc-tag">White Patches</span><span class="svc-tag">Psoriasis</span><span class="svc-tag">Skin Tags</span><span class="svc-tag">Dark Circles</span><span class="svc-tag">Eczema</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dr. 4 -->
+    <div id="dr-arpit" style="scroll-margin-top:80px"></div>
+    <div class="doctor-card">
+      <div class="doctor-header">
+        <div class="doc-avatar">👂</div>
+        <div>
+          <div class="doc-name">Dr. Arpit Saxena</div>
+          <div class="doc-spec"><span class="en">ENT Specialist</span><span class="hi">ईएनटी विशेषज्ञ</span></div>
+        </div>
+      </div>
+      <div class="doctor-body">
+        <div class="doc-qual">MBBS, MS ENT (Gold Medalist) | Tata Memorial Hospital, Mumbai | Experienced from Mumbai</div>
+        <div class="doc-info-row"><span>⏰</span><span><strong>11:00 AM – 2:30 PM</strong></span></div>
+        <div class="doc-info-row"><span>📅</span><span><span class="en">Every Thursday</span><span class="hi">हर गुरुवार</span></span></div>
+        <div class="doc-info-row"><span>🏆</span><span><span class="en">9 Years Experience</span><span class="hi">9 वर्ष का अनुभव</span></span></div>
+        <div class="doc-services">
+          <div class="doc-services-title"><span class="en">Treats</span><span class="hi">इलाज करते हैं</span></div>
+          <div class="services-tags">
+            <span class="svc-tag">Ear Discharge</span><span class="svc-tag">Hearing Loss</span><span class="svc-tag">Tonsils</span><span class="svc-tag">Sinus</span><span class="svc-tag">Snoring</span><span class="svc-tag">Voice Disorder</span><span class="svc-tag">Thyroid</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dr. 5 -->
+    <div id="dr-alam" style="scroll-margin-top:80px"></div>
+    <div class="doctor-card">
+      <div class="doctor-header">
+        <div class="doc-avatar">🦴</div>
+        <div>
+          <div class="doc-name">Dr. Alam</div>
+          <div class="doc-spec"><span class="en">Orthopaedic & Neuro Specialist</span><span class="hi">हड्डी रोग विशेषज्ञ</span></div>
+        </div>
+      </div>
+      <div class="doctor-body">
+        <div class="doc-qual">MBBS, MS, D.Ortho | Orthopaedic Neurology Specialist</div>
+        <div class="doc-info-row"><span>⏰</span><span><strong>11:00 AM – 3:00 PM</strong></span></div>
+        <div class="doc-info-row"><span>📅</span><span><span class="en">Every Tuesday</span><span class="hi">हर मंगलवार</span></span></div>
+        <div class="doc-info-row"><span>🏆</span><span><span class="en">8 Years Experience</span><span class="hi">8 वर्ष का अनुभव</span></span></div>
+        <div class="doc-services">
+          <div class="doc-services-title"><span class="en">Treats</span><span class="hi">इलाज करते हैं</span></div>
+          <div class="services-tags">
+            <span class="svc-tag">Sciatica</span><span class="svc-tag">Arthritis</span><span class="svc-tag">Joint Pain</span><span class="svc-tag">Fractures</span><span class="svc-tag">Back Pain</span><span class="svc-tag">Cervical</span><span class="svc-tag">Nerve Pain</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dr. 6 -->
+    <div id="dr-piyush" style="scroll-margin-top:80px"></div>
+    <div class="doctor-card">
+      <div class="doctor-header">
+        <div class="doc-avatar">🫀</div>
+        <div>
+          <div class="doc-name">Dr. Piyush Thakur</div>
+          <div class="doc-spec"><span class="en">Gastroenterologist</span><span class="hi">गैस्ट्रोएंटेरोलॉजिस्ट</span></div>
+        </div>
+      </div>
+      <div class="doctor-body">
+        <div class="doc-qual">MD (Medicine), DM (Gastroenterology) | Consultant Gastroenterologist</div>
+        <div class="doc-info-row"><span>⏰</span><span><strong>11:00 AM – 2:00 PM</strong></span></div>
+        <div class="doc-info-row"><span>📅</span><span><span class="en">Every 2nd & 4th Wednesday</span><span class="hi">हर दूसरे और चौथे बुधवार</span></span></div>
+        <div class="doc-info-row"><span>🏆</span><span><span class="en">8 Years Experience</span><span class="hi">8 वर्ष का अनुभव</span></span></div>
+        <div class="doc-services">
+          <div class="doc-services-title"><span class="en">Treats</span><span class="hi">इलाज करते हैं</span></div>
+          <div class="services-tags">
+            <span class="svc-tag">Fatty Liver</span><span class="svc-tag">Hepatitis</span><span class="svc-tag">Jaundice</span><span class="svc-tag">IBS</span><span class="svc-tag">Acidity</span><span class="svc-tag">Gallstones</span><span class="svc-tag">Liver Cirrhosis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dr. 7 -->
+    <div id="dr-akash" style="scroll-margin-top:80px"></div>
+    <div class="doctor-card">
+      <div class="doctor-header">
+        <div class="doc-avatar">🫘</div>
+        <div>
+          <div class="doc-name">Dr. Akash Bora</div>
+          <div class="doc-spec"><span class="en">Urologist & Surgeon</span><span class="hi">यूरोलॉजिस्ट और सर्जन</span></div>
+        </div>
+      </div>
+      <div class="doctor-body">
+        <div class="doc-qual">MS (Surgery), PGD Urology (UK), DMAS, FMAS, FICRS (Robotic Surgery) | Ex. SR Urology – Dr. RMLIMS, Lucknow</div>
+        <div class="doc-info-row"><span>⏰</span><span><strong>10:30 AM – 12:00 PM</strong></span></div>
+        <div class="doc-info-row"><span>📅</span><span><span class="en">Every Thursday</span><span class="hi">हर गुरुवार</span></span></div>
+        <div class="doc-info-row"><span>🏆</span><span><span class="en">8 Years Experience</span><span class="hi">8 वर्ष का अनुभव</span></span></div>
+        <div class="doc-services">
+          <div class="doc-services-title"><span class="en">Treats</span><span class="hi">इलाज करते हैं</span></div>
+          <div class="services-tags">
+            <span class="svc-tag">Kidney Stones</span><span class="svc-tag">Hernia</span><span class="svc-tag">Hydrocele</span><span class="svc-tag">Gallbladder</span><span class="svc-tag">Prostate</span><span class="svc-tag">Bladder Cancer</span><span class="svc-tag">Appendix</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dr. 8 -->
+    <div id="dr-saad" style="scroll-margin-top:80px"></div>
+    <div class="doctor-card">
+      <div class="doctor-header">
+        <div class="doc-avatar">💊</div>
+        <div>
+          <div class="doc-name">Dr. Saad</div>
+          <div class="doc-spec"><span class="en">General Medicine</span><span class="hi">सामान्य चिकित्सा</span></div>
+        </div>
+      </div>
+      <div class="doctor-body">
+        <div class="doc-qual">MD (Medicine) | Ex. Research Officer (in Neurology), KGMU, Lucknow</div>
+        <div class="doc-info-row"><span>⏰</span><span><strong>5:00 PM – 7:30 PM</strong></span></div>
+        <div class="doc-info-row"><span>📅</span><span><span class="en">Every Monday & Tuesday</span><span class="hi">हर सोमवार और मंगलवार</span></span></div>
+        <div class="doc-info-row"><span>🏆</span><span><span class="en">Experience in Neurology</span><span class="hi">न्यूरोलॉजी में अनुभव</span></span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-eyebrow" style="color:var(--blue-accent)"><span class="en">About Us</span><span class="hi">हमारे बारे में</span></div>
+      <h2 class="section-title"><span class="en">Healthcare You Can <em>Trust</em></span><span class="hi">स्वास्थ्य सेवा जिस पर आप <em>भरोसा</em> कर सकते हैं</span></h2>
+      <p class="about-desc"><span class="en">Health Care Clinic, Greekganj-Sitapur is a premier multi-Speciality clinic bringing world-class medical expertise to the people of Sitapur. Our team of 8 specialist doctors — trained at top institutions like KGMC, SGPGI, Tata Memorial, and RMLIMS — are committed to providing accurate diagnosis and effective treatment with compassion and care.</span><span class="hi">हेल्थ केयर क्लिनिक, गिरिगंज-सीतापुर एक प्रमुख मल्टी-स्पेशलिटी क्लिनिक है जो सीतापुर के लोगों को विश्व स्तरीय चिकित्सा विशेषज्ञता प्रदान करती है। हमारे 8 विशेषज्ञ डॉक्टरों की टीम — KGMC, SGPGI, टाटा मेमोरियल जैसे शीर्ष संस्थानों में प्रशिक्षित — सटीक निदान और प्रभावी उपचार प्रदान करने के लिए प्रतिबद्ध है।</span></p>
+    </div>
+    <div class="about-stats">
+      <div class="about-stat">
+        <div class="as-num">8</div>
+        <div class="as-label"><span class="en">Specialist Doctors</span><span class="hi">विशेषज्ञ डॉक्टर</span></div>
+      </div>
+      <div class="about-stat">
+        <div class="as-num">8+</div>
+        <div class="as-label"><span class="en">Departments</span><span class="hi">विभाग</span></div>
+      </div>
+      <div class="about-stat">
+        <div class="as-num">5000+</div>
+        <div class="as-label"><span class="en">Patients Treated</span><span class="hi">इलाज किए गए</span></div>
+      </div>
+      <div class="about-stat">
+        <div class="as-num">4.9★</div>
+        <div class="as-label"><span class="en">Patient Rating</span><span class="hi">रेटिंग</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-card">
+      <div class="contact-card-title"><span class="en">📍 Find Us</span><span class="hi">📍 हमें खोजें</span></div>
+      <div class="c-item">
+        <div class="c-icon">📍</div>
+        <div>
+          <div class="c-label"><span class="en">Address</span><span class="hi">पता</span></div>
+          <div class="c-value"><span class="en">Greekganj-Sitapur, Basement (Sitapur Medical Hall), Sitapur, UP</span><span class="hi">गिरिगंज-सीतापुर, बेसमेंट (सीतापुर मेडिकल हॉल), सीतापुर, UP</span></div>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">📞</div>
+        <div>
+          <div class="c-label"><span class="en">Phone</span><span class="hi">फ़ोन</span></div>
+          <div class="c-value">9838919893<br>05862-271636</div>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">🕐</div>
+        <div>
+          <div class="c-label"><span class="en">Timings</span><span class="hi">समय</span></div>
+          <div class="c-value"><span class="en">Open 6 Days a Week (Sunday Closed)</span><span class="hi">सप्ताह में 6 दिन खुला (रविवार बंद)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-card-title"><span class="en">🕐 Doctor Schedule</span><span class="hi">🕐 डॉक्टर शेड्यूल</span></div>
+      <table class="hours-table">
+        <tr><td>Dr. Himanshu Krishna</td><td>2nd & 4th Thu | 2–5PM</td></tr>
+        <tr><td>Dr. Shubham Dwivedi</td><td>Mon–Sat | 11AM–3:30PM</td></tr>
+        <tr><td>Dr. Saad</td><td>Mon & Tue | 5–7:30PM</td></tr>
+        <tr><td>Dr. S. Raj</td><td>Mon, Wed, Fri | 3–5PM</td></tr>
+        <tr><td>Dr. Arpit Saxena</td><td>Every Thu | 11AM–2:30PM</td></tr>
+        <tr><td>Dr. Alam</td><td>Every Tue | 11AM–3PM</td></tr>
+        <tr><td>Dr. Piyush Thakur</td><td>2nd & 4th Wed | 11AM–2PM</td></tr>
+        <tr><td>Dr. Akash Bora</td><td>Every Thu | 10:30AM–12PM</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2><span class="en">Book Your <em>Appointment Today</em></span><span class="hi">आज ही <em>अपॉइंटमेंट बुक</em> करें</span></h2>
+  <p><span class="en">Call us or walk in directly. Our specialists are ready to help you.</span><span class="hi">हमें कॉल करें या सीधे आएं। हमारे विशेषज्ञ आपकी मदद के लिए तैयार हैं।</span></p>
+  <a href="tel:9838919893" class="btn-white">
+    <span class="en">📞 Call: 9838919893</span>
+    <span class="hi">📞 कॉल करें: 9838919893</span>
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span class="en">Health Care <span>Clinic</span></span><span class="hi">हेल्थ केयर <span>क्लिनिक</span></span></div>
+  <p><span class="en">© 2025 Health Care Clinic, Greekganj-Sitapur. All Rights Reserved.</span><span class="hi">© 2025 हेल्थ केयर क्लिनिक, गिरिगंज-सीतापुर। सर्वाधिकार सुरक्षित।</span></p>
+  <p style="color:rgba(255,255,255,0.2)"><span class="en">Your Health, Our Commitment ❤️</span><span class="hi">आपका स्वास्थ्य, हमारी प्रतिबद्धता ❤️</span></p>
+</footer>
+
+<script>
+  // Language Toggle
+  function setLang(lang) {
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+    if (lang === 'hi') {
+      document.body.classList.add('hindi');
+    } else {
+      document.body.classList.remove('hindi');
+    }
+  }
+
+  // Scroll observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationDelay = `${i * 0.07}s`;
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .doctor-card, .about-stat').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
